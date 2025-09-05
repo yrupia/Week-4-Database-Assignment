@@ -1,0 +1,63 @@
+-- 1️⃣ Create Database
+CREATE DATABASE IF NOT EXISTS SchoolDB;
+
+-- 2️⃣ Use the Database
+USE SchoolDB;
+
+-- 3️⃣ Create Tables
+
+-- Students Table
+CREATE TABLE IF NOT EXISTS Students (
+    StudentID INT AUTO_INCREMENT PRIMARY KEY,
+    FirstName VARCHAR(50) NOT NULL,
+    LastName VARCHAR(50) NOT NULL,
+    Age INT,
+    Gender ENUM('Male','Female') NOT NULL,
+    EnrollmentDate DATE
+);
+
+-- Courses Table
+CREATE TABLE IF NOT EXISTS Courses (
+    CourseID INT AUTO_INCREMENT PRIMARY KEY,
+    CourseName VARCHAR(100) NOT NULL,
+    CreditHours INT NOT NULL
+);
+
+-- Enrollments Table (linking Students and Courses)
+CREATE TABLE IF NOT EXISTS Enrollments (
+    EnrollmentID INT AUTO_INCREMENT PRIMARY KEY,
+    StudentID INT NOT NULL,
+    CourseID INT NOT NULL,
+    EnrollmentDate DATE,
+    FOREIGN KEY (StudentID) REFERENCES Students(StudentID),
+    FOREIGN KEY (CourseID) REFERENCES Courses(CourseID)
+);
+
+-- 4️⃣ Insert Sample Data
+
+-- Students
+INSERT INTO Students (FirstName, LastName, Age, Gender, EnrollmentDate)
+VALUES 
+('Yohana', 'Rupia', 25, 'Male', '2025-09-05'),
+('Asha', 'Mushi', 22, 'Female', '2025-09-05');
+
+-- Courses
+INSERT INTO Courses (CourseName, CreditHours)
+VALUES 
+('English', 3),
+('Mathematics', 4),
+('Science', 3);
+
+-- Enrollments
+INSERT INTO Enrollments (StudentID, CourseID, EnrollmentDate)
+VALUES 
+(1, 1, '2025-09-05'),
+(1, 2, '2025-09-05'),
+(2, 1, '2025-09-05'),
+(2, 3, '2025-09-05');
+
+-- 5️⃣ Query to test the database
+SELECT s.FirstName, s.LastName, c.CourseName
+FROM Students s
+JOIN Enrollments e ON s.StudentID = e.StudentID
+JOIN Courses c ON e.CourseID = c.CourseID;
